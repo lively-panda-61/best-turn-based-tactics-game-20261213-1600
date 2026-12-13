@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall Tactics — a turn-based tactics campaign</title>
+<meta name="description" content="Lead five heroes across a river ford, a drowned shrine and an ember peak. Grid movement, cover, flanking, damage previews and an enemy that hunts back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Crect x='6' y='2' width='3' height='28' fill='%23e9c46a'/%3E%3Cpath d='M9 3h18l-5 7 5 7H9z' fill='%23b23a48'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Bannerfall Tactics</h1>
+        <p id="map-title">The Sunken Ford</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="round-chip" class="chip">Round 1</span>
+      <span id="foes-chip" class="chip danger">6 foes remain</span>
+      <button id="sound-btn" type="button">Sound: on</button>
+      <button id="help-btn" type="button">How to play</button>
+      <button id="restart-btn" type="button">Restart map</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap" aria-label="Battle grid">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="banner" hidden></div>
+      <div id="overlay" hidden></div>
+      <div id="hintbar">
+        <span><b>Click</b> blue tile: move</span>
+        <span><b>Click</b> red-ringed foe: preview, again to strike</span>
+        <span><b>Arrows + Enter</b> · <b>Space</b> wait · <b>Q</b> ability · <b>Esc</b> cancel</span>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="objective-card">
+        <h2>Objective</h2>
+        <p id="objective"></p>
+      </section>
+      <section class="card">
+        <h2>Turn order <span class="sub">fastest acts first</span></h2>
+        <ol id="turn-order"></ol>
+      </section>
+      <section class="card" id="unit-card"></section>
+      <section class="card" id="preview-card"></section>
+      <section class="card grow">
+        <h2>Battle log</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
